@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-015901-9A9D-UpperBoundaryInstrumentUniqueness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For the parameters above, put\n$$\na_2(t)=\\frac{\\sqrt{t(d^2-1)+1}-\\sqrt{1-t}}{d},\n\\qquad b(t)=\\sqrt{1-t}.\n$$\nand define the outcome maps of the instrument from Eq. (43) by\n$$\n\\widetilde{\\mathcal J}^{(t)}_x(\\rho)=\\frac{1}{d}\\Bigl[\n b(t)^2\\operatorname{tr}(\\rho Q(x))\\mathbf{1}\n +a_2(t)b(t)\\bigl(\\rho Q(x)+Q(x)\\rho\\bigr)+a_2(t)^2\\rho\n\\Bigr].\n$$\n\nFor every such $d$, basis and $t$, is $\\widetilde{\\mathcal J}^{(t)}$ the unique joint instrument for $Q_s$ and $I_t$? Equivalently, for every family of complex-linear outcome maps $(J_x)_x$, does it satisfy the complete positivity and marginal conditions exactly when $J_x=\\widetilde{\\mathcal J}^{(t)}_x$ for every $x$? The quantifier includes instruments of any covariance type.",
+          "title": "Uniqueness of the upper-boundary joint instrument for a noisy sharp meter and a depolarizing channel",
+          "value": "At the greatest meter sharpness compatible with a given depolarizing channel, uniqueness asks whether the two marginals determine every outcome map of the instrument."
+        },
+        "zh": {
+          "statement": "对上述参数，记\n$$\na_2(t)=\\frac{\\sqrt{t(d^2-1)+1}-\\sqrt{1-t}}{d},\n\\qquad b(t)=\\sqrt{1-t}.\n$$\n并按式 (43) 定义每个结果对应的仪器映射。\n$$\n\\widetilde{\\mathcal J}^{(t)}_x(\\rho)=\\frac{1}{d}\\Bigl[\n b(t)^2\\operatorname{tr}(\\rho Q(x))\\mathbf{1}\n +a_2(t)b(t)\\bigl(\\rho Q(x)+Q(x)\\rho\\bigr)+a_2(t)^2\\rho\n\\Bigr].\n$$\n\n对每个这样的 $d$、正交基和 $t$，$\\widetilde{\\mathcal J}^{(t)}$ 是否是 $Q_s$ 与 $I_t$ 的唯一联合量子仪器？等价地，对任意一族复线性结果映射 $(J_x)_x$，它满足完全正性及边缘条件，是否当且仅当对每个 $x$ 都有 $J_x=\\widetilde{\\mathcal J}^{(t)}_x$？量词涵盖所有联合量子仪器。",
+          "title": "含噪锐测量与退极化信道在相容性区域上边界的联合量子仪器唯一性",
+          "value": "给定退极化信道且测量达到可相容的最大锐度时，此题问测量与信道这两个边缘条件能否确定仪器的每个结果映射。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Claudio Carmeli",
+          "Teiko Heinosaari",
+          "Alessandro Toigo"
+        ],
+        "locator": "arXiv:2502.19871v1, §5, printed and PDF pp. 32–33, the paragraph following the proof of Theorems 2 and 4. The question continues at the top of p. 33 and refers to equality in the upper bound of Eq. (33). “It is an open question whether in this case there exist other (necessarily not W-covariant) joint instruments.”",
+        "path": "README.md",
+        "prior_credit": "Carmeli, Heinosaari and Toigo constructed the instrument and established its uniqueness within the Weyl-covariant class. TrureTuring establishes full uniqueness, including both endpoints, in D5.S3.Quantum.Measurement.DeferredInstrumentUniqueness.result at 127a4c4469f9961df7d842b65d95551a569210a7.",
+        "revision": "8377cb4b72d2efb75558313f2755203fb25c9cb5",
+        "sha256": "773db09e00e15663d54e284d82f685d05a0c3be25ba53b39623b9bc195dda559"
+      },
+      "state": "preparing",
+      "target_digest": "bc971bbcef054db2cf5002c6a30080b923b26c88d7418d322f6dc538e5bad5be"
+    }
+  }
 }
