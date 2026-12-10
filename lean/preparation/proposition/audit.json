@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two and every higher finite dimension are included. Fin d enumerates d outcomes starting at zero as in Eq. (2).",
+      "clause": "dimension-basis-and-outcomes",
+      "conclusion": "The statement compares entire outcome families on the same input and output matrix space for the chosen dimension and basis.",
+      "definitions": "The columns of U give the orthonormal basis. Mat d is the complex matrix algebra on Fin d and OutcomeMap d consists of its complex-linear endomorphisms.",
+      "dependencies": "The finite indexing and complex matrix definitions in Target.lean lines 5–14 implement the setting in the paper's Notations and Eq. (2).",
+      "hypotheses": "The ambient assumptions are a natural dimension d at least two and a complex unitary U on Fin d, the matrix representation of an orthonormal basis.",
+      "nonvacuity": "For each admissible d, the identity unitary gives a basis and the source constructs a joint family for that basis as for every other one.",
+      "quantifiers": "The universal d, U, t and J binders cover each dimension at least two, each orthonormal basis and each family on all d outcomes.",
+      "scope_and_credit": "Carmeli, Heinosaari and Toigo specify the original qudit and sharp-meter setting. The fixed upstream theorem quantifies every unitary basis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t equal to one the channel is the identity, and the definitions also apply at the lower completely positive endpoint for t.",
+      "clause": "meter-and-channel",
+      "conclusion": "The definitions identify exactly the two devices whose marginals are required in the characterization.",
+      "definitions": "Q is the projection given by U times the diagonal matrix unit times its adjoint. Qs uses scalar (1-s)/d on the identity and It uses the trace-linear map with coefficient (1-t)/d.",
+      "dependencies": "Eqs. (2) and (3) give the basis projectors and noisy meter. Eq. (6) defines the depolarizing channel whose negative range is extended in §4.1.",
+      "hypotheses": "The noise weights s and t are real, and the positive dimension gives a nonzero divisor. The statement subsequently fixes s through the upper-boundary condition.",
+      "nonvacuity": "The trace and both noise mixtures are defined on the entire ambient matrix algebra for every admissible dimension and parameter.",
+      "quantifiers": "Q and Qs take each outcome x for the fixed arbitrary basis, while It acts on the entire space of complex matrices for the selected t.",
+      "scope_and_credit": "The meter and channel formulas come from the paper. The Lean definitions implement them with the ordinary matrix trace and identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The radicand vanishes at both ends. The formula gives sMax(1) = 0 and sMax(m₂) = (d²-2)/(d²-1).",
+      "clause": "upper-boundary",
+      "conclusion": "The meter lies at its greatest compatible sharpness for the chosen channel as written in Theorem 4 and the proof of the upper inequality.",
+      "definitions": "The target sMax is the right-hand side of Eq. (33) divided by d². The radicand equals (1-t)(1+(d²-1)t), which is nonnegative on the closed interval.",
+      "dependencies": "The allowed channel interval uses m₂ on p. 15. Its boundary expression uses the second inequality in Eq. (33), with Eq. (43) supplying a compatible family.",
+      "hypotheses": "The lower and upper bounds on t are explicit premises at Target.lean line 68. The meter parameter is set to sMax for the same d and t.",
+      "nonvacuity": "Theorem 4 and the Eq. (43) construction apply at the upper equality throughout the closed channel interval, including the negative part.",
+      "quantifiers": "The universal t is real and is bounded inclusively below by -1/(d²-1) and above by one for each admissible dimension.",
+      "scope_and_credit": "Carmeli, Heinosaari and Toigo prove the compatibility boundary. The independent question is the uniqueness of the instrument along that boundary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 1, b = 0 and a2 = 1. At t = m₂, the first radical in a2 is zero and the same formula gives a2 = -b/d.",
+      "clause": "coefficients-and-instrument",
+      "conclusion": "Itilde is the Eq. (43) family. It uses the trace of rho times Q(x), both matrix product orders in the mixed term, and the scalar square on rho.",
+      "definitions": "The choices k = 2 and r = t in Eq. (10) give a2 and b. Eq. (43) has the common factor one over d on the trace, mixed-product and rho terms.",
+      "dependencies": "The formula uses the source's Q from Eq. (2), the extended Eq. (10) coefficients and the upper-equality construction in Eq. (43).",
+      "hypotheses": "On the closed t interval both square-root arguments are nonnegative. The paper's convention allowing a2 to be negative is preserved.",
+      "nonvacuity": "The paper constructs this family for each point on the upper boundary, so the named family denotes an actual joint instrument at every allowed parameter.",
+      "quantifiers": "The coefficient formulas apply to the same d and t, and the constructed map is evaluated at every outcome x and every input matrix rho.",
+      "scope_and_credit": "The explicit joint instrument is the authors' construction. The pinned result establishes its characterization among all joint instruments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At both t endpoints the same marginal conditions apply. The trace identity applies on all matrices, including inputs outside the state space.",
+      "clause": "complete-positivity-and-marginals",
+      "conclusion": "The two marginal equalities express Eq. (19) in the Schrödinger picture. The nondegenerate trace pairing recovers the operator condition from the pointwise trace equality.",
+      "definitions": "The Choi matrix uses the matrix units and is required to be positive semidefinite. The sum of maps fixes the channel and trace duality with identity gives the meter condition.",
+      "dependencies": "The first clause uses the Choi characterization of complete positivity. Eq. (19) and the adjoint pairing on p. 5 give the remaining two conditions.",
+      "hypotheses": "The left side of the biconditional is precisely the conjunction of complete positivity, the channel marginal and the meter trace marginal.",
+      "nonvacuity": "The specified Eq. (43) family satisfies these conditions, as asserted by the reverse direction of the characterization.",
+      "quantifiers": "Complete positivity is required for each x, and the meter trace identity ranges over each x and every complex input matrix rho.",
+      "scope_and_credit": "The paper defines joint instruments and their marginals. The equivalent Choi formulation is the representation used by the frozen formal statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identification includes the negative channel endpoint and the identity-channel endpoint, and it includes d = 2 without a dimensional split in the statement.",
+      "clause": "unrestricted-uniqueness",
+      "conclusion": "The forward implication proves all competitors are Itilde. The reverse implication gives complete positivity and both marginals for that family.",
+      "definitions": "The right-hand side is pointwise equality as linear maps with the specified Itilde family. Functional extensionality turns those equalities into equality of entire families.",
+      "dependencies": "The paper supplies the upper-boundary construction and uniqueness within the Weyl-covariant class. The pinned claim and result supply unrestricted uniqueness and the reverse direction.",
+      "hypotheses": "Any competitor satisfies the three conditions on the left for the same d, U and upper-boundary t. The statement imposes no Weyl covariance condition.",
+      "nonvacuity": "Taking J to be Itilde makes the right-hand side reflexive. The reverse implication then gives existence with the stated marginals for all admissible choices.",
+      "quantifiers": "The family J is arbitrary within the linear-map type and equality is required for each of its d outcome maps, irrespective of covariance.",
+      "scope_and_credit": "Carmeli, Heinosaari and Toigo pose the unrestricted question in §5. TrureTuring's fixed result answers it affirmatively for the full interval.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3bff6559f407353f2d80d5b4bb0069db216e945eb699e5d1dfeb05ecc1443974",
+  "repository": "lean4human/L4H-20261210-015901-9A9D-UpperBoundaryInstrumentUniqueness",
+  "reviewer_operation": "site-review-L1F2k6tTpPP9L6DkN3opwxSTYk7AqiHw186ncRRZnP4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement captures the entire upper-boundary question in §5. It includes every dimension, basis and closed-interval t, the right-hand equality of Eq. (33), the constructed instrument in Eq. (43), complete positivity, both marginal conditions and equality of every outcome map. The paper's construction yields existence, and the forward implication answers the question of any further joint instrument without a covariance restriction. The separate lower-curve and corner items belong to other source questions.",
+  "source_digest": "773db09e00e15663d54e284d82f685d05a0c3be25ba53b39623b9bc195dda559",
+  "target_id": "proposition"
+}

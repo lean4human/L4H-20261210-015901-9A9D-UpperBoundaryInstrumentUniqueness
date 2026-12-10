@@ -24,6 +24,30 @@
           "value": "给定退极化信道且测量达到可相容的最大锐度时，此题问测量与信道这两个边缘条件能否确定仪器的每个结果映射。"
         }
       },
+      "review": {
+        "boundary_cases": "Both ends of the t interval are included. The coefficient b vanishes at t = 1 and the first square root in a2 vanishes at the lower endpoint. These are valid values of the written formulas.",
+        "correspondence": {
+          "conclusion": "Every outcome map is equal to the corresponding Eq. (43) map exactly when the family has complete positivity and the specified marginals.",
+          "correspondence": "The columns of the unitary encode the chosen basis. The trace pairing translates the meter adjoint condition from Eq. (19) to the condition on every input matrix, and Choi positivity expresses complete positivity.",
+          "definitions": "The source's rank-one basis projections, noisy meter, depolarizing channel and Eq. (43) outcome maps correspond to Q, Qs, It and Itilde in the frozen Target.",
+          "hypotheses": "The target ranges over integer dimensions at least two, all orthonormal bases, the closed real channel interval from Theorem 4 and all complex-linear outcome families. The left-hand side imposes complete positivity and both marginals.",
+          "reviewer": "site-review-L1F2k6tTpPP9L6DkN3opwxSTYk7AqiHw186ncRRZnP4",
+          "scope": "The target covers all instruments on the upper boundary in Theorem 4. The lower curve and the separate corner question at the end of §5 are outside this clause.",
+          "source_statement": "In §5, pp. 32–33 of arXiv:2502.19871v1, the authors ask whether another joint instrument exists when the upper inequality in Eq. (33) is saturated."
+        },
+        "dependencies": "The source uses Eqs. (2), (3), (6), (10), (19), (33) and (43), together with the trace adjoint on p. 5 and the interval extension in §4.2. The frozen Lean uses Mathlib and gives its own matrix definitions.",
+        "domains": "The outcome set is Fin d and the input and output are complex d-by-d matrices. The quantifiers range over all such linear maps and all real admissible t.",
+        "evidence": {
+          "audit_sha256": "f945d94d09ab01f7dd1003a77a91535b1dd672919bb0195f47468391e011bf3e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3bff6559f407353f2d80d5b4bb0069db216e945eb699e5d1dfeb05ecc1443974"
+        },
+        "nonvacuity": "Equation (43) constructs an admissible outcome family throughout this boundary, and the right-to-left implication explicitly asserts its complete positivity and marginals.",
+        "preparer": "site-publication-8377cb4b72d2efb75558313f2755203fb25c9cb5",
+        "reviewer": "site-review-L1F2k6tTpPP9L6DkN3opwxSTYk7AqiHw186ncRRZnP4",
+        "source_sha256": "773db09e00e15663d54e284d82f685d05a0c3be25ba53b39623b9bc195dda559",
+        "target_digest": "bc971bbcef054db2cf5002c6a30080b923b26c88d7418d322f6dc538e5bad5be"
+      },
       "source": {
         "authors": [
           "Claudio Carmeli",
@@ -36,7 +60,7 @@
         "revision": "8377cb4b72d2efb75558313f2755203fb25c9cb5",
         "sha256": "773db09e00e15663d54e284d82f685d05a0c3be25ba53b39623b9bc195dda559"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bc971bbcef054db2cf5002c6a30080b923b26c88d7418d322f6dc538e5bad5be"
     }
   }
