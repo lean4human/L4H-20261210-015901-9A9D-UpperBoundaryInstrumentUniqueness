@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\ge 2$ be an integer, let $(\\varphi_x)_{x=0}^{d-1}$ be any orthonormal basis of $\\mathbb{C}^d$, and write $\\mathbf{1}$ for the identity matrix. Define the basis projections, the noisy meter, and the depolarizing channel by",
+      "id": "dimension-basis-and-outcomes",
+      "lean_fragment": "  ∀ (d : ℕ), 2 ≤ d →\n    ∀ (U : Matrix.unitaryGroup (Fin d) ℂ) (t : ℝ),\n      -1 / ((d : ℝ) ^ 2 - 1) ≤ t → t ≤ 1 →\n      ∀ (J : Fin d → DeferredInstrumentTarget.OutcomeMap d),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nQ(x)=|\\varphi_x\\rangle\\langle\\varphi_x|,\\qquad\nQ_s(x)=sQ(x)+\\frac{1-s}{d}\\mathbf{1},\\qquad\nI_t(\\rho)=t\\rho+\\frac{1-t}{d}\\operatorname{tr}(\\rho)\\mathbf{1}.\n$$",
+      "id": "meter-and-channel",
+      "lean_fragment": "/-- The projector onto the basis vector given by column x of U. -/\nnoncomputable def DeferredInstrumentTarget.Q {d : ℕ}\n    (U : Matrix.unitaryGroup (Fin d) ℂ) (x : Fin d) : DeferredInstrumentTarget.Mat d :=\n  (U : DeferredInstrumentTarget.Mat d) * Matrix.single x x (1 : ℂ) *\n    (U : DeferredInstrumentTarget.Mat d).conjTranspose\n\nnoncomputable def DeferredInstrumentTarget.Qs {d : ℕ}\n    (U : Matrix.unitaryGroup (Fin d) ℂ) (s : ℝ) (x : Fin d) :\n    DeferredInstrumentTarget.Mat d :=\n  (s : ℂ) • DeferredInstrumentTarget.Q U x + (((1 - s) / (d : ℝ) : ℝ) : ℂ) • 1\n\nnoncomputable def DeferredInstrumentTarget.It {d : ℕ} (t : ℝ) :\n    DeferredInstrumentTarget.OutcomeMap d :=\n  (t : ℂ) • LinearMap.id +\n    (((1 - t) / (d : ℝ) : ℝ) : ℂ) •\n      (Matrix.traceLinearMap (Fin d) ℂ ℂ).smulRight (1 : DeferredInstrumentTarget.Mat d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take the parameters on the upper boundary of the extended compatibility region.\n$$\n-\\frac{1}{d^2-1}\\le t\\le 1,\\qquad\ns=s_{\\max}(t)=\\frac{(d^2-2)(1-t)+2\\sqrt{(1-d^2)t^2+(d^2-2)t+1}}{d^2}.\n$$",
+      "id": "upper-boundary",
+      "lean_fragment": "/-- The upper boundary of the compatibility region in Eq. (33). -/\nnoncomputable def DeferredInstrumentTarget.sMax (d : ℕ) (t : ℝ) : ℝ :=\n  (((d : ℝ) ^ 2 - 2) * (1 - t) +\n      2 * Real.sqrt ((1 - (d : ℝ) ^ 2) * t ^ 2 + ((d : ℝ) ^ 2 - 2) * t + 1)) /\n    (d : ℝ) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the parameters above, put\n$$\na_2(t)=\\frac{\\sqrt{t(d^2-1)+1}-\\sqrt{1-t}}{d},\n\\qquad b(t)=\\sqrt{1-t}.\n$$\nand define the outcome maps of the instrument from Eq. (43) by\n$$\n\\widetilde{\\mathcal J}^{(t)}_x(\\rho)=\\frac{1}{d}\\Bigl[\n b(t)^2\\operatorname{tr}(\\rho Q(x))\\mathbf{1}\n +a_2(t)b(t)\\bigl(\\rho Q(x)+Q(x)\\rho\\bigr)+a_2(t)^2\\rho\n\\Bigr].\n$$",
+      "id": "coefficients-and-instrument",
+      "lean_fragment": "noncomputable def DeferredInstrumentTarget.a2 (d : ℕ) (t : ℝ) : ℝ :=\n  (Real.sqrt (t * ((d : ℝ) ^ 2 - 1) + 1) - Real.sqrt (1 - t)) / (d : ℝ)\n\nnoncomputable def DeferredInstrumentTarget.b (t : ℝ) : ℝ := Real.sqrt (1 - t)\n\n/-- The outcome map of the instrument in Eq. (43). -/\nnoncomputable def DeferredInstrumentTarget.Itilde {d : ℕ}\n    (U : Matrix.unitaryGroup (Fin d) ℂ) (t : ℝ) (x : Fin d) :\n    DeferredInstrumentTarget.OutcomeMap d where\n  toFun ρ := (1 / (d : ℂ)) •\n    (((((DeferredInstrumentTarget.b t) ^ 2 : ℝ) : ℂ) *\n        Matrix.trace (ρ * DeferredInstrumentTarget.Q U x)) • 1 +\n      (((DeferredInstrumentTarget.a2 d t * DeferredInstrumentTarget.b t : ℝ) : ℂ) •\n        (ρ * DeferredInstrumentTarget.Q U x + DeferredInstrumentTarget.Q U x * ρ)) +\n      (((DeferredInstrumentTarget.a2 d t) ^ 2 : ℝ) : ℂ) • ρ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A joint instrument for $Q_s$ and $I_t$ is a family of completely positive complex-linear maps $J_x:M_d(\\mathbb{C})\\to M_d(\\mathbb{C})$, indexed by $0\\le x<d$, with the following marginals. The trace identity is on all matrices $\\rho\\in M_d(\\mathbb{C})$.\n$$\n\\sum_x J_x=I_t,\\qquad\n\\operatorname{tr}(J_x(\\rho))=\\operatorname{tr}(\\rho Q_s(x))\n\\quad\\text{for all }x,\\rho.\n$$",
+      "id": "complete-positivity-and-marginals",
+      "lean_fragment": "/-- Complete positivity expressed by positivity of the Choi matrix. -/\ndef DeferredInstrumentTarget.isCompletelyPositive {d : ℕ}\n    (J : DeferredInstrumentTarget.OutcomeMap d) : Prop :=\n  (show Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ from\n    fun (j₁, i₁) (j₂, i₂) ↦ J (Matrix.single i₁ i₂ 1) j₁ j₂).PosSemidef\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 2 ≤ d →\n    ∀ (U : Matrix.unitaryGroup (Fin d) ℂ) (t : ℝ),\n      -1 / ((d : ℝ) ^ 2 - 1) ≤ t → t ≤ 1 →\n      ∀ (J : Fin d → DeferredInstrumentTarget.OutcomeMap d),\n        ((∀ x, DeferredInstrumentTarget.isCompletelyPositive (J x)) ∧\n          (∑ x, J x = DeferredInstrumentTarget.It t) ∧\n          (∀ x ρ, Matrix.trace (J x ρ) =\n            Matrix.trace (ρ * DeferredInstrumentTarget.Qs U (DeferredInstrumentTarget.sMax d t) x))) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $d$, basis and $t$, is $\\widetilde{\\mathcal J}^{(t)}$ the unique joint instrument for $Q_s$ and $I_t$? Equivalently, for every family of complex-linear outcome maps $(J_x)_x$, does it satisfy the complete positivity and marginal conditions exactly when $J_x=\\widetilde{\\mathcal J}^{(t)}_x$ for every $x$? The quantifier includes instruments of any covariance type.",
+      "id": "unrestricted-uniqueness",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 2 ≤ d →\n    ∀ (U : Matrix.unitaryGroup (Fin d) ℂ) (t : ℝ),\n      -1 / ((d : ℝ) ^ 2 - 1) ≤ t → t ≤ 1 →\n      ∀ (J : Fin d → DeferredInstrumentTarget.OutcomeMap d),\n        ((∀ x, DeferredInstrumentTarget.isCompletelyPositive (J x)) ∧\n          (∑ x, J x = DeferredInstrumentTarget.It t) ∧\n          (∀ x ρ, Matrix.trace (J x ρ) =\n            Matrix.trace (ρ * DeferredInstrumentTarget.Qs U (DeferredInstrumentTarget.sMax d t) x))) ↔\n        (∀ x, J x = DeferredInstrumentTarget.Itilde U t x)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8377cb4b72d2efb75558313f2755203fb25c9cb5",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the full upper-boundary characterization, including the original existence direction and uniqueness among all joint instruments in every finite dimension at least two.",
+      "credit": "Carmeli, Heinosaari and Toigo constructed the joint instrument and proved Weyl-covariant uniqueness. TrureTuring proved unrestricted uniqueness in DeferredInstrumentUniqueness.result at revision 127a4c4469f9961df7d842b65d95551a569210a7.",
+      "motivation": "At the greatest meter sharpness compatible with a given depolarizing channel, the two marginals raise a natural uniqueness question for the full family of outcome maps.",
+      "statement": "For the parameters above, put\n$$\na_2(t)=\\frac{\\sqrt{t(d^2-1)+1}-\\sqrt{1-t}}{d},\n\\qquad b(t)=\\sqrt{1-t}.\n$$\nand define the outcome maps of the instrument from Eq. (43) by\n$$\n\\widetilde{\\mathcal J}^{(t)}_x(\\rho)=\\frac{1}{d}\\Bigl[\n b(t)^2\\operatorname{tr}(\\rho Q(x))\\mathbf{1}\n +a_2(t)b(t)\\bigl(\\rho Q(x)+Q(x)\\rho\\bigr)+a_2(t)^2\\rho\n\\Bigr].\n$$\n\nFor every such $d$, basis and $t$, is $\\widetilde{\\mathcal J}^{(t)}$ the unique joint instrument for $Q_s$ and $I_t$? Equivalently, for every family of complex-linear outcome maps $(J_x)_x$, does it satisfy the complete positivity and marginal conditions exactly when $J_x=\\widetilde{\\mathcal J}^{(t)}_x$ for every $x$? The quantifier includes instruments of any covariance type.",
+      "title": "Uniqueness of the upper-boundary joint instrument for a noisy sharp meter and a depolarizing channel"
+    },
+    "zh": {
+      "contribution": "冻结命题以充要条件刻画上边界的联合量子仪器，涵盖任意至少二维的系统、任意标准正交基及闭区间的两个端点。",
+      "credit": "Carmeli、Heinosaari 与 Toigo 构造了该仪器并证明 Weyl 协变类内唯一性。TrureTuring 在固定提交的 DeferredInstrumentUniqueness.result 中证明了所有联合仪器中的唯一性。",
+      "motivation": "给定退极化信道，当含噪锐测量达到相容的最大锐度时，两个边缘条件能否确定整个联合量子仪器？",
+      "statement": "对上述参数，记\n$$\na_2(t)=\\frac{\\sqrt{t(d^2-1)+1}-\\sqrt{1-t}}{d},\n\\qquad b(t)=\\sqrt{1-t}.\n$$\n并按式 (43) 定义每个结果对应的仪器映射。\n$$\n\\widetilde{\\mathcal J}^{(t)}_x(\\rho)=\\frac{1}{d}\\Bigl[\n b(t)^2\\operatorname{tr}(\\rho Q(x))\\mathbf{1}\n +a_2(t)b(t)\\bigl(\\rho Q(x)+Q(x)\\rho\\bigr)+a_2(t)^2\\rho\n\\Bigr].\n$$\n\n对每个这样的 $d$、正交基和 $t$，$\\widetilde{\\mathcal J}^{(t)}$ 是否是 $Q_s$ 与 $I_t$ 的唯一联合量子仪器？等价地，对任意一族复线性结果映射 $(J_x)_x$，它满足完全正性及边缘条件，是否当且仅当对每个 $x$ 都有 $J_x=\\widetilde{\\mathcal J}^{(t)}_x$？量词涵盖所有联合量子仪器。",
+      "title": "含噪锐测量与退极化信道在相容性区域上边界的联合量子仪器唯一性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-015901-9A9D-UpperBoundaryInstrumentUniqueness",
+  "review_scope": {
+    "boundary_cases": "Both ends of the t interval are included. The coefficient b vanishes at t = 1 and the first square root in a2 vanishes at the lower endpoint. These are valid values of the written formulas.",
+    "correspondence": {
+      "conclusion": "Every outcome map is equal to the corresponding Eq. (43) map exactly when the family has complete positivity and the specified marginals.",
+      "correspondence": "The columns of the unitary encode the chosen basis. The trace pairing translates the meter adjoint condition from Eq. (19) to the condition on every input matrix, and Choi positivity expresses complete positivity.",
+      "definitions": "The source's rank-one basis projections, noisy meter, depolarizing channel and Eq. (43) outcome maps correspond to Q, Qs, It and Itilde in the frozen Target.",
+      "hypotheses": "The target ranges over integer dimensions at least two, all orthonormal bases, the closed real channel interval from Theorem 4 and all complex-linear outcome families. The left-hand side imposes complete positivity and both marginals.",
+      "reviewer": "site-review-L1F2k6tTpPP9L6DkN3opwxSTYk7AqiHw186ncRRZnP4",
+      "scope": "The target covers all instruments on the upper boundary in Theorem 4. The lower curve and the separate corner question at the end of §5 are outside this clause.",
+      "source_statement": "In §5, pp. 32–33 of arXiv:2502.19871v1, the authors ask whether another joint instrument exists when the upper inequality in Eq. (33) is saturated."
+    },
+    "dependencies": "The source uses Eqs. (2), (3), (6), (10), (19), (33) and (43), together with the trace adjoint on p. 5 and the interval extension in §4.2. The frozen Lean uses Mathlib and gives its own matrix definitions.",
+    "domains": "The outcome set is Fin d and the input and output are complex d-by-d matrices. The quantifiers range over all such linear maps and all real admissible t.",
+    "nonvacuity": "Equation (43) constructs an admissible outcome family throughout this boundary, and the right-to-left implication explicitly asserts its complete positivity and marginals.",
+    "preparer": "site-publication-8377cb4b72d2efb75558313f2755203fb25c9cb5",
+    "reviewer": "site-review-L1F2k6tTpPP9L6DkN3opwxSTYk7AqiHw186ncRRZnP4",
+    "source_sha256": "773db09e00e15663d54e284d82f685d05a0c3be25ba53b39623b9bc195dda559",
+    "target_digest": "bc971bbcef054db2cf5002c6a30080b923b26c88d7418d322f6dc538e5bad5be"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Claudio Carmeli",
+      "Teiko Heinosaari",
+      "Alessandro Toigo"
+    ],
+    "locator": "arXiv:2502.19871v1, §5, printed and PDF pp. 32–33, the paragraph following the proof of Theorems 2 and 4. The question continues at the top of p. 33 and refers to equality in the upper bound of Eq. (33). “It is an open question whether in this case there exist other (necessarily not W-covariant) joint instruments.”",
+    "path": "README.md",
+    "prior_credit": "Carmeli, Heinosaari and Toigo constructed the instrument and established its uniqueness within the Weyl-covariant class. TrureTuring establishes full uniqueness, including both endpoints, in D5.S3.Quantum.Measurement.DeferredInstrumentUniqueness.result at 127a4c4469f9961df7d842b65d95551a569210a7.",
+    "revision": "8377cb4b72d2efb75558313f2755203fb25c9cb5",
+    "sha256": "773db09e00e15663d54e284d82f685d05a0c3be25ba53b39623b9bc195dda559"
+  },
+  "source_digest": "773db09e00e15663d54e284d82f685d05a0c3be25ba53b39623b9bc195dda559",
+  "sources": {
+    "README.md": {
+      "sha256": "773db09e00e15663d54e284d82f685d05a0c3be25ba53b39623b9bc195dda559"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder\n\nabbrev DeferredInstrumentTarget.Mat (d : ℕ) := Matrix (Fin d) (Fin d) ℂ\n\nabbrev DeferredInstrumentTarget.OutcomeMap (d : ℕ) :=\n  DeferredInstrumentTarget.Mat d →ₗ[ℂ] DeferredInstrumentTarget.Mat d\n\n/-- The projector onto the basis vector given by column x of U. -/\nnoncomputable def DeferredInstrumentTarget.Q {d : ℕ}\n    (U : Matrix.unitaryGroup (Fin d) ℂ) (x : Fin d) : DeferredInstrumentTarget.Mat d :=\n  (U : DeferredInstrumentTarget.Mat d) * Matrix.single x x (1 : ℂ) *\n    (U : DeferredInstrumentTarget.Mat d).conjTranspose\n\nnoncomputable def DeferredInstrumentTarget.Qs {d : ℕ}\n    (U : Matrix.unitaryGroup (Fin d) ℂ) (s : ℝ) (x : Fin d) :\n    DeferredInstrumentTarget.Mat d :=\n  (s : ℂ) • DeferredInstrumentTarget.Q U x + (((1 - s) / (d : ℝ) : ℝ) : ℂ) • 1\n\nnoncomputable def DeferredInstrumentTarget.It {d : ℕ} (t : ℝ) :\n    DeferredInstrumentTarget.OutcomeMap d :=\n  (t : ℂ) • LinearMap.id +\n    (((1 - t) / (d : ℝ) : ℝ) : ℂ) •\n      (Matrix.traceLinearMap (Fin d) ℂ ℂ).smulRight (1 : DeferredInstrumentTarget.Mat d)\n\n/-- The upper boundary of the compatibility region in Eq. (33). -/\nnoncomputable def DeferredInstrumentTarget.sMax (d : ℕ) (t : ℝ) : ℝ :=\n  (((d : ℝ) ^ 2 - 2) * (1 - t) +\n      2 * Real.sqrt ((1 - (d : ℝ) ^ 2) * t ^ 2 + ((d : ℝ) ^ 2 - 2) * t + 1)) /\n    (d : ℝ) ^ 2\n\nnoncomputable def DeferredInstrumentTarget.a2 (d : ℕ) (t : ℝ) : ℝ :=\n  (Real.sqrt (t * ((d : ℝ) ^ 2 - 1) + 1) - Real.sqrt (1 - t)) / (d : ℝ)\n\nnoncomputable def DeferredInstrumentTarget.b (t : ℝ) : ℝ := Real.sqrt (1 - t)\n\n/-- The outcome map of the instrument in Eq. (43). -/\nnoncomputable def DeferredInstrumentTarget.Itilde {d : ℕ}\n    (U : Matrix.unitaryGroup (Fin d) ℂ) (t : ℝ) (x : Fin d) :\n    DeferredInstrumentTarget.OutcomeMap d where\n  toFun ρ := (1 / (d : ℂ)) •\n    (((((DeferredInstrumentTarget.b t) ^ 2 : ℝ) : ℂ) *\n        Matrix.trace (ρ * DeferredInstrumentTarget.Q U x)) • 1 +\n      (((DeferredInstrumentTarget.a2 d t * DeferredInstrumentTarget.b t : ℝ) : ℂ) •\n        (ρ * DeferredInstrumentTarget.Q U x + DeferredInstrumentTarget.Q U x * ρ)) +\n      (((DeferredInstrumentTarget.a2 d t) ^ 2 : ℝ) : ℂ) • ρ)\n  map_add' ρ σ := by\n    ext i j\n    simp only [Matrix.mul_add, Matrix.add_mul, Matrix.trace_add, smul_add, add_smul,\n      Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply]\n    ring_nf\n  map_smul' c ρ := by\n    ext i j\n    simp [Matrix.mul_smul, Matrix.smul_mul, Matrix.trace_smul, Matrix.smul_apply,\n      Matrix.add_apply, Matrix.one_apply]\n    split_ifs <;> ring\n\n/-- Complete positivity expressed by positivity of the Choi matrix. -/\ndef DeferredInstrumentTarget.isCompletelyPositive {d : ℕ}\n    (J : DeferredInstrumentTarget.OutcomeMap d) : Prop :=\n  (show Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ from\n    fun (j₁, i₁) (j₂, i₂) ↦ J (Matrix.single i₁ i₂ 1) j₁ j₂).PosSemidef\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 2 ≤ d →\n    ∀ (U : Matrix.unitaryGroup (Fin d) ℂ) (t : ℝ),\n      -1 / ((d : ℝ) ^ 2 - 1) ≤ t → t ≤ 1 →\n      ∀ (J : Fin d → DeferredInstrumentTarget.OutcomeMap d),\n        ((∀ x, DeferredInstrumentTarget.isCompletelyPositive (J x)) ∧\n          (∑ x, J x = DeferredInstrumentTarget.It t) ∧\n          (∀ x ρ, Matrix.trace (J x ρ) =\n            Matrix.trace (ρ * DeferredInstrumentTarget.Qs U (DeferredInstrumentTarget.sMax d t) x))) ↔\n        (∀ x, J x = DeferredInstrumentTarget.Itilde U t x)\n",
+    "state": "preparing",
+    "target_digest": "bc971bbcef054db2cf5002c6a30080b923b26c88d7418d322f6dc538e5bad5be"
+  },
+  "target_id": "proposition"
+}
